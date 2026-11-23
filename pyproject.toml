@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["diffcsv"]
+package-dir = { "" = "src" }
+
+[project]
+name = "csv-difftool"
+version = "1.0.0"
+description = "Bandingkan dua file CSV dan laporkan baris yang ditambah, dihapus, atau diubah."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Dani Noar" }]
+keywords = ["csv", "diff", "compare", "cli", "data", "automation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0.0"]
+
+[project.scripts]
+csv-diff = "diffcsv:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
